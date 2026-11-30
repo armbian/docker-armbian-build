@@ -7,7 +7,7 @@
 
 ## Purpose of This Repository
 
-Builds and publishes the Docker images Armbian uses across its build framework and infrastructure automation, pushing multi-arch images to the [GitHub Container Registry](https://github.com/orgs/armbian/packages). All Dockerfiles are generated on the fly inside GitHub Actions workflows rather than committed as files.
+Builds and publishes the Docker images Armbian uses across its build framework and surrounding infrastructure, pushing multi-arch images to the [GitHub Container Registry](https://github.com/orgs/armbian/packages). All Dockerfiles are generated on the fly inside GitHub Actions workflows rather than committed as files.
 
 ## Published Images
 
