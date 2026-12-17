@@ -23,10 +23,6 @@ jobs:
       matrix:
         include:
           #### NOTE(rpardini): needs to be kept in-sync with the second job "join-arches" down below around line 152
-          - { os: "ubuntu", release: "jammy", arch: "amd64", runner: "ubuntu-22.04" }
-          - { os: "ubuntu", release: "jammy", arch: "arm64", runner: "ubuntu-22.04-arm" }
-          - { os: "debian", release: "bookworm", arch: "amd64", runner: "ubuntu-24.04" }
-          - { os: "debian", release: "bookworm", arch: "arm64", runner: "ubuntu-24.04-arm" }
           - { os: "debian", release: "trixie", arch: "amd64", runner: "ubuntu-24.04" }
           - { os: "debian", release: "trixie", arch: "arm64", runner: "ubuntu-24.04-arm" }
           - { os: "ubuntu", release: "noble", arch: "amd64", runner: "ubuntu-24.04" }
@@ -195,22 +191,6 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
-
-      - name: ubuntu-jammy - Create and push multi-arch manifest using buildx
-        run: |
-          docker buildx imagetools create -t \
-            ghcr.io/${{ github.repository }}:armbian-ubuntu-jammy-latest \
-            ghcr.io/${{ github.repository }}:armbian-ubuntu-jammy-amd64-latest \
-            ghcr.io/${{ github.repository }}:armbian-ubuntu-jammy-arm64-latest
-          docker buildx imagetools inspect ghcr.io/${{ github.repository }}:armbian-ubuntu-jammy-latest
-
-      - name: debian-bookworm - Create and push multi-arch manifest using buildx
-        run: |
-          docker buildx imagetools create -t \
-            ghcr.io/${{ github.repository }}:armbian-debian-bookworm-latest \
-            ghcr.io/${{ github.repository }}:armbian-debian-bookworm-amd64-latest \
-            ghcr.io/${{ github.repository }}:armbian-debian-bookworm-arm64-latest
-          docker buildx imagetools inspect ghcr.io/${{ github.repository }}:armbian-debian-bookworm-latest
 
       - name: debian-trixie - Create and push multi-arch manifest using buildx
         run: |
