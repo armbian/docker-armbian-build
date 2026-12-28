@@ -25,8 +25,6 @@ jobs:
           #### NOTE(rpardini): needs to be kept in-sync with the second job "join-arches" down below around line 152
           - { os: "debian", release: "trixie", arch: "amd64", runner: "ubuntu-24.04" }
           - { os: "debian", release: "trixie", arch: "arm64", runner: "ubuntu-24.04-arm" }
-          - { os: "ubuntu", release: "noble", arch: "amd64", runner: "ubuntu-24.04" }
-          - { os: "ubuntu", release: "noble", arch: "arm64", runner: "ubuntu-24.04-arm" }
           - { os: "ubuntu", release: "resolute", arch: "amd64", runner: "ubuntu-24.04" }
           - { os: "ubuntu", release: "resolute", arch: "arm64", runner: "ubuntu-24.04-arm" }
           #### riscv64: built natively on self-hosted riscv64 runners (RV64GC). Only the
@@ -35,7 +33,6 @@ jobs:
           #### it raised the riscv64 ISA baseline to RVA23 (vector, etc.), which the
           #### RV64GC runners can't execute (SIGILL); trixie covers the riscv64 build path.
           - { os: "debian", release: "trixie", arch: "riscv64", runner: "ubuntu-24.04-riscv" }
-          - { os: "ubuntu", release: "noble", arch: "riscv64", runner: "ubuntu-24.04-riscv" }
     runs-on: "${{ matrix.runner }}"
     name: "${{ matrix.release }} ${{ matrix.arch }} (${{ matrix.os }})"
     env:
@@ -200,15 +197,6 @@ jobs:
             ghcr.io/${{ github.repository }}:armbian-debian-trixie-arm64-latest \
             ghcr.io/${{ github.repository }}:armbian-debian-trixie-riscv64-latest
           docker buildx imagetools inspect ghcr.io/${{ github.repository }}:armbian-debian-trixie-latest
-
-      - name: ubuntu-noble - Create and push multi-arch manifest using buildx
-        run: |
-          docker buildx imagetools create -t \
-            ghcr.io/${{ github.repository }}:armbian-ubuntu-noble-latest \
-            ghcr.io/${{ github.repository }}:armbian-ubuntu-noble-amd64-latest \
-            ghcr.io/${{ github.repository }}:armbian-ubuntu-noble-arm64-latest \
-            ghcr.io/${{ github.repository }}:armbian-ubuntu-noble-riscv64-latest
-          docker buildx imagetools inspect ghcr.io/${{ github.repository }}:armbian-ubuntu-noble-latest
 
       - name: ubuntu-resolute - Create and push multi-arch manifest using buildx
         run: |
